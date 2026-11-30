@@ -260,7 +260,11 @@ require("dms.binds-user")
 require("dms.windowrules")
 
 -- Machine-local config and project-provided rules, loaded in filename order.
-require("./private/*.lua")
+local private_dir = io.open(os.getenv("HOME") .. "/.config/hypr/private/", "r")
+if private_dir then
+    private_dir:close()
+    require("./private/*.lua")
+end
 #+end_src
 
 TODO: Add a DankBar widget to display and switch the active Hyprland window layout.
