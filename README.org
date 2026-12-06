@@ -392,3 +392,12 @@ hl.bind("SUPER + G", function()
     hl.dispatch(hl.dsp.focus({ workspace = target }))
 end, { description = "Toggle game workspace" })
 #+end_src
+
+** Voxtype
+#+begin_src lua
+hl.bind("SUPER + D", hl.dsp.exec_cmd("voxtype record start"), { description = "Voxtype: push-to-talk start" })
+hl.bind("SUPER + D", hl.dsp.exec_cmd("voxtype record stop"), { release = true, description = "Voxtype: push-to-talk stop" })
+hl.bind("SUPER + SHIFT + D", hl.dsp.exec_cmd("voxtype record toggle"), { description = "Voxtype: toggle recording" })
+hl.bind("SUPER + CTRL + D", hl.dsp.exec_cmd("voxtype record cancel"), { description = "Voxtype: cancel recording" })
+hl.bind("SUPER + ALT + D", hl.dsp.exec_cmd("voxtype paste-last"), { description = "Voxtype: paste last dictation" })
+#+end_src
