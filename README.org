@@ -168,10 +168,6 @@ hl.config({
         numlock_by_default = true,
         follow_mouse = 0,
         float_switch_override_focus = 0,
-        touchpad = {
-            tap_to_click = true,
-            natural_scroll = true,
-        },
     },
     -- gaps / border_size / rounding are managed by dms/layout.lua
     general = {
@@ -199,7 +195,6 @@ hl.config({
     misc = {
         disable_hyprland_logo = true,
         disable_splash_rendering = true,
-        -- wake the monitor on any key press after lock.sh does `dpms off`
         key_press_enables_dpms = true,
         -- FPS cap for render_unfocused windows (games keep full fps in background)
         render_unfocused_fps = 60,
@@ -397,7 +392,6 @@ end, { description = "Toggle game workspace" })
 #+begin_src lua
 hl.bind("SUPER + D", hl.dsp.exec_cmd("voxtype record start"), { description = "Voxtype: push-to-talk start" })
 hl.bind("SUPER + D", hl.dsp.exec_cmd("voxtype record stop"), { release = true, description = "Voxtype: push-to-talk stop" })
-hl.bind("SUPER + SHIFT + D", hl.dsp.exec_cmd("voxtype record toggle"), { description = "Voxtype: toggle recording" })
 hl.bind("SUPER + CTRL + D", hl.dsp.exec_cmd("voxtype record cancel"), { description = "Voxtype: cancel recording" })
 hl.bind("SUPER + ALT + D", hl.dsp.exec_cmd("voxtype paste-last"), { description = "Voxtype: paste last dictation" })
 #+end_src
